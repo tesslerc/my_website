@@ -9,11 +9,10 @@ const learningGroup = html.match(/<section class="publication-group" data-group=
 const appliedGroup = html.match(/<section class="publication-group" data-group="applied"[\s\S]*?<\/section>/)?.[0] || "";
 const articleOrder = (group) => [...group.matchAll(/<article class="publication-item reveal"[\s\S]*?<h3>([^<]+)<\/h3>[\s\S]*?<p class="publication-meta">(\d{4})/g)].map((match) => `${match[2]}:${match[1]}`);
 
-assert.match(
-  html.replace(/\s+/g, " "),
-  /I build models and open systems that turn motion data into reusable motion priors for robots: a learned System 1 reflex layer for the next few seconds of control\./,
-  "hero should carry the working thesis"
-);
+for (const group of groups) {
+  assert.ok(html.includes(`href="#publication-group-${group}"`), "each research area should be reachable from the archive navigation");
+  assert.ok(html.includes(`id="publication-group-${group}"`), "each archive link should have a destination");
+}
 assert.doesNotMatch(html, /class="intro-strip/, "working statement strip should be removed");
 assert.doesNotMatch(css, /\.intro-strip/, "working statement styles should be removed");
 assert.deepEqual(groups, ["motion", "learning", "applied"], "archive groups should have a stable semantic order");
@@ -92,7 +91,7 @@ assert.match(
   /<h3>PlaMo: Plan and Move in Rich 3D Physical Environments<\/h3>(?:(?!<\/article>)[\s\S])*?<p class="publication-meta">2024<br \/><span>ARXIV PREPRINT<\/span>/,
   "PlaMo should be labeled as an arXiv preprint"
 );
-assert.match(css, /\.publication-group \{ --group-accent: var\(--coral\)/, "motion group accent should exist");
+assert.match(css, /\.publication-group \{\s*--group-accent: var\(--coral\)/, "motion group accent should exist");
 assert.match(css, /\.publication-group\[data-group="learning"\]/, "learning group accent should exist");
 assert.doesNotMatch(css, /data-group="transfer"/, "the former transfer accent should be removed");
 assert.match(css, /\.publication-group\[data-group="applied"\]/, "applied group accent should exist");

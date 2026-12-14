@@ -21,6 +21,118 @@
     elements.forEach((element) => observer.observe(element));
   }
 
+  function initSectionNav() {
+    const links = [...document.querySelectorAll(".section-nav a")];
+    if (!links.length) return;
+    const sections = links.map((link) => document.querySelector(link.hash));
+    let current;
+    const update = () => {
+      const line = window.innerHeight * 0.25;
+      let active = 0;
+      sections.forEach((section, index) => {
+        if (section.getBoundingClientRect().top <= line) active = index;
+      });
+      if (current === links[active]) return;
+      current?.removeAttribute("aria-current");
+      current = links[active];
+      current.setAttribute("aria-current", "location");
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(update);
+      sections.forEach((section) => observer.observe(section));
+    }
+    update();
+  }
+
+  function paperCitation(article) {
+    const title = article.querySelector("h3").textContent.trim();
+    const authors = article.querySelector(".publication-authors").textContent
+      .replaceAll("*", "").split(", ").map((name) => name.trim());
+    const meta = article.querySelector(".publication-meta");
+    const year = meta.firstChild.textContent.trim();
+    const venue = meta.querySelector("span").textContent.trim();
+    const url = meta.querySelector(".publication-links a")?.href;
+    const key = (authors[0].split(" ").pop() + year + title.split(/\s+/).slice(0, 2).join(""))
+      .toLowerCase().replace(/[^a-z0-9]/g, "");
+    const fields = { title: "{" + title + "}", author: authors.join(" and "), year };
+    let type = "inproceedings";
+    if (venue.includes("PREPRINT")) {
+      type = "misc";
+      const arxiv = url?.match(/arxiv\.org\/abs\/([\d.]+)/);
+      if (arxiv) {
+        fields.eprint = arxiv[1];
+        fields.archivePrefix = "arXiv";
+      } else {
+        fields.note = "Preprint";
+      }
+    } else if (["ACM TOG", "MACHINE LEARNING"].includes(venue)) {
+      type = "article";
+      fields.journal = venue === "ACM TOG" ? "ACM Transactions on Graphics" : "Machine Learning";
+    } else {
+      fields.booktitle = venue;
+    }
+    if (url) fields.url = url;
+    const lines = Object.entries(fields).map(([name, value]) => "  " + name + " = {" + value + "}");
+    return "@" + type + "{" + key + ",\n" + lines.join(",\n") + "\n}";
+  }
+
+  function addCitationButton(article, copy) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "copy-citation";
+    button.textContent = "Copy BibTeX";
+    button.setAttribute("aria-live", "polite");
+    copy.append(button);
+    button.addEventListener("click", async () => {
+      const citation = paperCitation(article);
+      try {
+        await navigator.clipboard.writeText(citation);
+        button.textContent = "Copied";
+        setTimeout(() => { button.textContent = "Copy BibTeX"; }, 1800);
+      } catch {
+        // Local files and some browsers cannot access the clipboard.
+        const field = document.createElement("textarea");
+        field.readOnly = true;
+        field.value = citation;
+        field.setAttribute("aria-label", "BibTeX citation, select and copy");
+        field.rows = 6;
+        button.replaceWith(field);
+        field.select();
+      }
+    });
+  }
+
+  function initPaperPreviews() {
+    document.querySelectorAll(".publication-item").forEach((article, index) => {
+      const panel = article.querySelector(".paper-preview");
+      if (!panel) return;
+      const heading = article.querySelector("h3");
+      const toggle = document.createElement("button");
+      toggle.className = "paper-toggle";
+      toggle.type = "button";
+      toggle.textContent = heading.textContent;
+      panel.id = "preview-" + index;
+      toggle.setAttribute("aria-controls", panel.id);
+      toggle.setAttribute("aria-expanded", "false");
+      heading.replaceChildren(toggle);
+      addCitationButton(article, panel.querySelector("div"));
+      article.addEventListener("click", (event) => {
+        if (event.target.closest("a, .paper-preview")) return;
+        if (event.target !== toggle && !window.getSelection().isCollapsed) return;
+        if (!panel.querySelector("img, video")) {
+          const image = article.querySelector(".publication-thumb").cloneNode();
+          image.className = "preview-art";
+          panel.prepend(image);
+        }
+        panel.hidden = !panel.hidden;
+        toggle.setAttribute("aria-expanded", String(!panel.hidden));
+        if (!("IntersectionObserver" in window)) document.dispatchEvent(new Event("paper-toggle"));
+      });
+    });
+  }
+
   function initProjectThreads() {
     const threads = [...document.querySelectorAll(".project-thread")];
     threads.forEach((thread) => {
@@ -44,72 +156,36 @@
   }
 
   function initProjectVideos() {
-    const videos = [...document.querySelectorAll(".project-video")];
+    const videos = [...document.querySelectorAll(".project-video, .framework-reel")];
     if (!videos.length) return;
 
-    const activeVideos = new Set();
-    const pauseVideo = (video) => {
-      activeVideos.delete(video);
-      video.pause();
-    };
-    const playVideo = (video) => {
-      if (prefersReducedMotion.matches) {
+    const nearby = new Set();
+    const sync = (video) => {
+      if (document.hidden || prefersReducedMotion.matches || !nearby.has(video) || video.closest("[hidden]")) {
         video.autoplay = false;
-        pauseVideo(video);
+        video.pause();
         return;
       }
-      if (video.readyState === 0) video.load();
-      activeVideos.add(video);
-      const playRequest = video.play();
-      if (playRequest?.catch) playRequest.catch(() => {});
+      video.play()?.catch(() => {});
     };
+    const syncAll = () => videos.forEach(sync);
 
-    const stopForReducedMotion = () => {
-      videos.forEach((video) => {
-        video.autoplay = false;
-        pauseVideo(video);
-      });
-    };
-
-    if (prefersReducedMotion.matches) {
-      stopForReducedMotion();
-    } else if ("IntersectionObserver" in window) {
+    if ("IntersectionObserver" in window) {
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            playVideo(entry.target);
-          } else {
-            pauseVideo(entry.target);
-          }
-        });
-      }, { rootMargin: "240px 0px", threshold: 0.01 });
+        for (const { target, isIntersecting } of entries) {
+          if (isIntersecting) nearby.add(target);
+          else nearby.delete(target);
+          sync(target);
+        }
+      }, { rootMargin: "120px 0px", threshold: 0.01 });
       videos.forEach((video) => observer.observe(video));
     } else {
-      videos.forEach(playVideo);
+      videos.forEach((video) => nearby.add(video));
+      document.addEventListener("paper-toggle", syncAll);
     }
-
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) {
-        videos.forEach((video) => {
-          if (!video.paused) video.dataset.resumeAfterVisibility = "true";
-          video.pause();
-        });
-        return;
-      }
-
-      if (prefersReducedMotion.matches) return;
-      videos.forEach((video) => {
-        if (video.dataset.resumeAfterVisibility !== "true") return;
-        delete video.dataset.resumeAfterVisibility;
-        playVideo(video);
-      });
-    });
-
-    if (typeof prefersReducedMotion.addEventListener === "function") {
-      prefersReducedMotion.addEventListener("change", () => {
-        if (prefersReducedMotion.matches) stopForReducedMotion();
-      });
-    }
+    syncAll();
+    document.addEventListener("visibilitychange", syncAll);
+    prefersReducedMotion.addEventListener?.("change", syncAll);
   }
 
   function initProjectVideoLabels() {
@@ -167,6 +243,8 @@
 
   const year = document.querySelector("#year");
   if (year) year.textContent = String(new Date().getFullYear());
+  initSectionNav();
+  initPaperPreviews();
   initReveals();
   initProjectThreads();
   initProjectVideoLabels();

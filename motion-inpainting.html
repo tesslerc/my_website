@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>From motion inpainting to programmable humanoids | Chen Tessler</title>
+    <meta name="description" content="If I want a robot to sit down, how much of the motion should I have to describe? Across three projects, we moved from specifying a few targets on a body to writing skills for a real robot." />
+    <link rel="icon" href="assets/avatar.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600&amp;family=Syne:wght@600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="story-page story-coral">
+    <main>
+      <nav class="story-nav" aria-label="Research story navigation">
+        <a href="index.html">Chen Tessler</a>
+        <a class="story-back" href="index.html#work-maskedmimic">Back to Selected work</a>
+      </nav>
+      <header class="story-intro">
+        <p class="eyebrow">Research story</p>
+        <h1>From motion inpainting to programmable humanoids</h1>
+        <p>If I want a robot to sit down, how much of the motion should I have to describe? Across three projects, we moved from specifying a few targets on a body to writing skills for a real robot.</p>
+      </header>
+      <section class="story-chapter">
+        <div>
+          <p class="eyebrow">2024 / MaskedMimic</p>
+          <h2>What can we leave out?</h2>
+          <p>A motion clip tells us where every joint goes. A person giving instructions usually cares about much less. Reach this point with your hand, for example. The elbow, feet and torso are free to move.</p>
+          <p>We trained a controller to fill in missing motion under the constraints of physics. Changing which parts of the motion we reveal gives the same policy different jobs, from tracking a few joints to following a path.</p>
+          <div class="story-resources">
+            <a href="https://arxiv.org/abs/2409.14393" target="_blank" rel="noreferrer">Paper</a>
+            <a href="https://research.nvidia.com/labs/par/project/maskedmimic.html" target="_blank" rel="noreferrer">Project</a>
+          </div>
+        </div>
+        <figure>
+          <video class="project-video" muted loop playsinline preload="none" poster="assets/maskedmimic-poster.jpg" aria-label="MaskedMimic demonstration">
+            <source src="assets/maskedmimic.mp4" type="video/mp4" />
+          </video>
+          <figcaption>A simulated humanoid follows sparse targets, shown as colored markers.</figcaption>
+        </figure>
+      </section>
+      <section class="story-chapter">
+        <div>
+          <p class="eyebrow">2025 / MaskedManipulator</p>
+          <h2>What if the goal belongs to the object?</h2>
+          <p>When moving a cup, the part I care about is often where the cup ends up. Even a perfectly specified wrist target leaves open whether the hand actually carries the cup.</p>
+          <p>We extended the goals in space and time to include objects. A tracking controller provides examples, and a generative policy learns to coordinate the grasp, arm and body from partial goals.</p>
+          <div class="story-resources">
+            <a href="https://arxiv.org/abs/2505.19086" target="_blank" rel="noreferrer">Paper</a>
+            <a href="https://research.nvidia.com/labs/par/projects/maskedmanipulator/" target="_blank" rel="noreferrer">Project</a>
+          </div>
+        </div>
+        <figure>
+          <video class="project-video" muted loop playsinline preload="none" poster="assets/maskedmanipulator-poster.jpg" aria-label="MaskedManipulator demonstration">
+            <source src="assets/maskedmanipulator.mp4" type="video/mp4" />
+          </video>
+          <figcaption>The purple marker specifies a target for the cup. The controller works out how to move it.</figcaption>
+        </figure>
+      </section>
+      <section class="story-chapter">
+        <div>
+          <p class="eyebrow">2026 / Metatron</p>
+          <h2>Can a new skill be a program?</h2>
+          <p>A chair has a height and a location. A short program can use that geometry to update targets for the pelvis as the robot approaches and sits. It doesn’t need to prescribe the joint angles that keep the robot balanced.</p>
+          <p>Metatron separates that program from the learned controller. On a physical Unitree G1, the same frozen policy supports steering, sitting and teleoperation. We can change the skill by editing the code that prompts it.</p>
+          <div class="story-resources">
+            <a href="https://arxiv.org/abs/2610.38027" target="_blank" rel="noreferrer">Paper</a>
+            <a href="https://research.nvidia.com/labs/par/projects/metatron/" target="_blank" rel="noreferrer">Project</a>
+          </div>
+        </div>
+        <figure>
+          <video class="project-video" muted loop playsinline preload="none" poster="assets/metatron-hardware-poster.jpg" aria-label="Metatron demonstration">
+            <source src="assets/metatron-hardware.mp4" type="video/mp4" />
+          </video>
+          <figcaption>One checkpoint on real hardware. Steering, sitting and kitchen teleoperation, from left to right.</figcaption>
+        </figure>
+      </section>
+      <footer class="story-nav"><a class="story-back" href="index.html#work-maskedmimic">Back to Selected work</a></footer>
+    </main>
+  </body>
+</html>

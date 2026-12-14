@@ -30,7 +30,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600&amp;family=Syne:wght@600&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
@@ -46,7 +46,7 @@
 
         <nav class="section-nav" aria-label="Sections">
           <a href="#top">About me</a>
-          <a href="#focus">Featured</a>
+          <a href="#focus">Selected work</a>
           <a href="#publications">Publications</a>
         </nav>
 
@@ -59,77 +59,84 @@
       <main>
         <section class="hero section-pad" aria-labelledby="hero-title">
           <div class="hero-heading reveal">
-            <p class="eyebrow">Motion priors <span>/</span> short-horizon control <span>/</span> open source research</p>
+            <p class="profile-affiliation">
+              <strong>Chen Tessler</strong>
+              <span>Senior Research Scientist at <strong class="profile-company">NVIDIA</strong></span>
+            </p>
             <h1 id="hero-title">Motion priors for <em>System 1 control.</em></h1>
           </div>
 
-          <div class="hero-copy reveal">
-            <p class="hero-lede">
-              I build models and open systems that turn motion data into reusable motion priors for
-              robots: a learned System 1 reflex layer for the next few seconds of control.
+          <div class="hero-copy">
+            <p class="hero-lede reveal">
+              I build models that give robots learned reflexes. They draw on human motion to decide
+              how to move in the next few seconds, whether reaching for an object or regaining balance after a push.
             </p>
-            <nav class="profile-links" aria-label="About Chen Tessler">
-              <span class="profile-links-label"><span>About me</span></span>
-              <span class="profile-affiliation">Senior Research Scientist @ <strong class="profile-company">NVIDIA</strong></span>
-              <span class="profile-link-row">
-                <a class="profile-link" href="https://scholar.google.com/citations?user=7eLKa3IAAAAJ&hl=en&oi=ao" target="_blank" rel="noreferrer">Scholar <span aria-hidden="true">↗</span></a>
-                <a class="profile-link" href="https://x.com/ChenTessler" target="_blank" rel="noreferrer">X <span aria-hidden="true">↗</span></a>
-                <a class="profile-link" href="https://www.linkedin.com/in/chentessler/" target="_blank" rel="noreferrer">LinkedIn / CV <span aria-hidden="true">↗</span></a>
-              </span>
+            <nav class="profile-links reveal" aria-label="About Chen Tessler">
+              <a class="profile-link" href="https://scholar.google.com/citations?user=7eLKa3IAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noreferrer">Scholar <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              <a class="profile-link" href="https://x.com/ChenTessler" target="_blank" rel="noreferrer">X <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+              <a class="profile-link" href="https://www.linkedin.com/in/chentessler/" target="_blank" rel="noreferrer">LinkedIn <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
             </nav>
-            <div class="open-source-note">
-              <div class="open-source-copy"><span class="open-source-kicker">Open source research / ProtoMotions</span><p>ProtoMotions is a shared framework for humanoid simulation and control, giving the community a practical starting point to experiment, build, and move faster.</p></div>
-              <a class="open-source-impact" href="https://github.com/NVlabs/ProtoMotions" target="_blank" rel="noreferrer" aria-label="ProtoMotions community stars"><span class="open-source-impact-value" data-github-stars data-github-stars-fallback="2.5k">2.5k</span><span class="open-source-impact-label">community stars</span></a>
-              <a href="https://github.com/NVlabs/ProtoMotions" target="_blank" rel="noreferrer">Visit the framework <span>↗</span></a>
-            </div>
           </div>
 
           <figure class="portrait-card reveal">
-            <div class="portrait-placeholder">
-              <img class="portrait-image" src="assets/portrait-family.jpg" alt="Chen Tessler with family outdoors" />
-              <span class="portrait-grid" aria-hidden="true"></span>
-              <span class="portrait-note">Family<br />field test</span>
-            </div>
-            <figcaption><span>Chen Tessler</span><span>Research / systems / motion</span></figcaption>
+            <img class="portrait-image" src="assets/portrait-family.jpg" alt="Chen Tessler with family outdoors" fetchpriority="high" />
           </figure>
+
+          <div class="open-source-note reveal">
+            <video class="framework-reel" muted loop playsinline preload="none" poster="assets/protomotions-poster.jpg" aria-label="Anatomical SOMA humanoids moving independently with a shared GPC motion prior in ProtoMotions">
+              <source src="assets/protomotions.mp4" type="video/mp4" />
+            </video>
+            <div class="open-source-copy">
+              <p class="open-source-kicker">Open source research</p>
+              <h2>ProtoMotions</h2>
+            </div>
+            <p>We built this framework for humanoid simulation and control so anyone can teach robots new skills from motion data.</p>
+            <div class="framework-links">
+              <a class="open-source-impact" href="https://github.com/NVlabs/ProtoMotions" target="_blank" rel="noreferrer">
+                <span class="star-count"><span aria-hidden="true">☆</span> <span data-github-stars data-github-stars-fallback="2.5k">2.5k</span> stars</span>
+                <span class="repo-link">GitHub <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></span>
+              </a>
+              <a class="repo-link" href="https://nvlabs.github.io/ProtoMotions/" target="_blank" rel="noreferrer">Docs <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+            </div>
+          </div>
         </section>
 
         <section class="focus-section section-pad" id="focus" aria-label="Selected work">
           <div class="section-heading reveal">
-            <p class="section-index">01 <span>Selected work</span></p>
+            <h2>Selected work</h2>
           </div>
 
           <div class="project-list">
             <article class="project-card project-masked reveal" id="work-maskedmimic">
               <div class="project-media">
-                <div class="media-kicker"><span>Real robot / 01</span><span>Metatron</span></div>
                 <div class="project-video-frame">
                   <video class="project-video" autoplay muted loop playsinline preload="none" poster="assets/metatron-hardware-poster.jpg" aria-label="Metatron on a real G1 humanoid: joystick steering, scene interaction through sitting, and teleoperation in a kitchen, shown side by side">
                     <source src="assets/metatron-hardware.mp4" type="video/mp4" />
                   </video>
                   <div class="video-panel-labels" aria-hidden="true"><span>Steering</span><span>Scene interaction</span><span>Teleoperation</span></div>
                 </div>
-                <a class="media-link" href="https://research.nvidia.com/labs/par/projects/metatron/" target="_blank" rel="noreferrer">Metatron project <span>↗</span></a>
+                <a class="media-link" href="https://research.nvidia.com/labs/par/projects/metatron/" target="_blank" rel="noreferrer">Metatron project <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
               </div>
-              <div class="project-signal" aria-hidden="true"><span>01</span><i></i><i></i><i></i></div>
-              <div class="project-content"><p class="eyebrow">Physics-based robotics / zero-shot guidance</p><h3>MaskedMimic</h3><p>A zero-shot, guidable physics-based controller that turns partial intent into whole-body behavior across terrains, tasks, and environments.</p><div class="project-tags"><span>Zero-shot guidance</span><span>Motion inpainting</span></div></div>
-              <span class="project-status">Featured work</span>
+              <div class="project-content">
+                <p class="eyebrow">Physics-based robotics / Zero-shot guidance</p>
+                <h3>MaskedMimic <span class="project-extension"><span aria-hidden="true">→</span> Metatron</span></h3>
+                <p>MaskedMimic uses motion inpainting to turn a few goals, like where to place a hand, into coordinated whole-body motion. With Metatron, we can program new skills on a real humanoid without retraining the controller.</p>
+              </div>
               <details class="project-thread">
-                <summary><span>Research path</span><span class="project-thread-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span>Research path</span><span class="project-thread-chevron" aria-hidden="true"></span></summary>
                 <div class="project-thread-body">
-                  <div class="project-thread-intro"><p class="eyebrow">Research thread / reusable priors</p><p>One motion vocabulary, then more bodies and tasks.</p></div>
                   <ol class="project-thread-path">
-                    <li class="project-thread-node"><span class="project-thread-stage">Anchor</span><a href="#publication-maskedmimic">MaskedMimic <span aria-hidden="true">↘</span></a><p>Partial evidence becomes a reusable physics-based motion prior.</p></li>
-                    <li class="project-thread-node project-thread-current"><span class="project-thread-stage">Extension</span><a href="#publication-maskedmanipulator">MaskedManipulator <span aria-hidden="true">↘</span></a><p>The same idea reaches into expressive whole-body manipulation.</p></li>
-                    <li class="project-thread-node"><span class="project-thread-stage">2026 / Extension</span><a href="#publication-metatron">Metatron <span aria-hidden="true">↘</span></a><p>Promptable whole-body control on real humanoids, with new skills written in code around a frozen motion prior.</p></li>
+                    <li class="project-thread-node"><span class="project-thread-stage">2024</span><a href="#publication-maskedmimic">MaskedMimic</a><p>Partial evidence becomes a reusable physics-based motion prior.</p></li>
+                    <li class="project-thread-node"><span class="project-thread-stage">2025</span><a href="#publication-maskedmanipulator">MaskedManipulator</a><p>Spatio-temporal goals guide the whole body as it manipulates objects.</p></li>
+                    <li class="project-thread-node"><span class="project-thread-stage">2026</span><a href="#publication-metatron">Metatron</a><p>Promptable whole-body control on real humanoids, with new skills written in code around a frozen motion prior.</p></li>
                   </ol>
+                  <a class="story-link" href="motion-inpainting.html">Read the story <span>From motion inpainting to programmable humanoids</span></a>
                 </div>
               </details>
             </article>
 
             <article class="project-card project-gpc reveal" id="work-gpc">
               <div class="project-media">
-                <div class="media-kicker"><span>Real robot / 02</span><span>Robo-GPC</span></div>
                 <div class="project-video-frame" data-video-segments>
                   <video class="project-video" autoplay muted loop playsinline preload="none" poster="assets/robogpc-hardware-poster.jpg" aria-label="Robo-GPC on a real G1 humanoid: robust tracking with fall recovery, joystick steering, and stylized steering">
                     <source src="assets/robogpc-hardware.mp4" type="video/mp4" />
@@ -140,51 +147,58 @@
                     <span data-start="16.033333" hidden>Stylized steering</span>
                   </div>
                 </div>
-                <a class="media-link" href="https://yi-shi94.github.io/gpc-page/" target="_blank" rel="noreferrer">GPC project <span>↗</span></a>
+                <a class="media-link" href="https://yi-shi94.github.io/gpc-page/" target="_blank" rel="noreferrer">GPC project <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
               </div>
-              <div class="project-signal" aria-hidden="true"><span>02</span><i></i><i></i><i></i></div>
-              <div class="project-content"><p class="eyebrow">Physics-based robotics / reusable motion prior</p><h3>Generative Pretrained Controllers</h3><p>A generative controller trained on large-scale motion data, then adapted to downstream tasks in physics simulation and robotics without rebuilding its movement vocabulary from scratch.</p><div class="project-tags"><span>Reusable priors</span><span>Transferable skills</span></div></div>
-              <span class="project-status">Featured work</span>
+              <div class="project-content">
+                <p class="eyebrow">Humanoid control / Reusable motion prior</p>
+                <h3>GPC <span class="project-extension"><span aria-hidden="true">→</span> Robo-GPC</span></h3>
+                <p>Generative Pretrained Controllers learn a reusable motion prior from human movement in physics simulation. With CoLA, we train only small adapters to tune the motion distribution for each task. Robo-GPC brings this approach to a real humanoid.</p>
+              </div>
               <details class="project-thread">
-                <summary><span>Research path</span><span class="project-thread-chevron" aria-hidden="true">⌄</span></summary>
+                <summary><span>Research path</span><span class="project-thread-chevron" aria-hidden="true"></span></summary>
                 <div class="project-thread-body">
-                  <div class="project-thread-intro"><p class="eyebrow">Research thread / transferable skills</p><p>From a reusable motor prior to compliant control on real robots.</p></div>
                   <ol class="project-thread-path project-thread-path-pair">
-                    <li class="project-thread-node"><span class="project-thread-stage">Anchor</span><a href="#publication-gpc">GPC <span aria-hidden="true">↘</span></a><p>A generative motor prior learns a vocabulary of skills that can be adapted to new tasks.</p></li>
-                    <li class="project-thread-node"><span class="project-thread-stage">2026 / Extension</span><a href="#publication-robogpc">Robo-GPC <span aria-hidden="true">↘</span></a><p>Lightweight task adaptation brings the prior to real humanoids, retaining natural responses to pushes, pulls, and falls.</p></li>
+                    <li class="project-thread-node"><span class="project-thread-stage">2026</span><a href="#publication-gpc">GPC</a><p>A single prior supports different tasks. CoLA shifts the probability of each motion token based on the goal.</p></li>
+                    <li class="project-thread-node"><span class="project-thread-stage">2026</span><a href="#publication-robogpc">Robo-GPC</a><p>The Unitree G1 can yield to contact and recover from falls without task-specific rewards for either behavior.</p></li>
                   </ol>
+                  <a class="story-link" href="motor-priors.html">Read the story <span>What a robot keeps from pretraining</span></a>
                 </div>
               </details>
             </article>
 
             <article class="project-card project-kimodo reveal" id="work-kimodo">
               <div class="project-media">
-                <div class="media-kicker"><span>Motion render / 03</span><span>Kimodo</span></div>
                 <video class="project-video" autoplay muted loop playsinline preload="none" poster="assets/kimodo-poster.jpg" aria-label="Kimodo motion render">
                   <source src="assets/kimodo.mp4" type="video/mp4" />
                 </video>
-                <a class="media-link" href="https://research.nvidia.com/labs/sil/projects/kimodo/" target="_blank" rel="noreferrer">Project page <span>↗</span></a>
+                <a class="media-link" href="https://research.nvidia.com/labs/sil/projects/kimodo/" target="_blank" rel="noreferrer">Kimodo project <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
               </div>
-              <div class="project-signal" aria-hidden="true"><span>03</span><i></i><i></i><i></i></div>
-              <div class="project-content"><p class="eyebrow">Kinematic model / synthetic data</p><h3>Kimodo</h3><p>A controllable kinematic motion model for generating expressive human movement and the synthetic data needed to build with it.</p><div class="project-tags"><span>Kinematic model</span><span>Synthetic data</span></div></div>
-              <span class="project-status">Featured work</span>
+              <div class="project-content">
+                <p class="eyebrow">Kinematic motion generation</p>
+                <h3>Kimodo</h3>
+                <p>Kimodo generates human motion from text and spatial constraints. Specify a path or a hand position and the model fills in the rest of the movement, producing synthetic data for training robots.</p>
+              </div>
             </article>
           </div>
         </section>
 
         <section class="publications-section section-pad" id="publications" aria-label="Publications">
           <div class="section-heading reveal">
-            <p class="section-index">02 <span>Publications</span></p>
+            <h2>Publications</h2>
+            <nav class="publication-nav" aria-label="Jump to a research area">
+              <a href="#publication-group-motion">Motion</a>
+              <a href="#publication-group-learning">Learning</a>
+              <a href="#publication-group-applied">Applied</a>
+            </nav>
           </div>
           <div class="publication-intro reveal">
-            <p>Motion generation, control, learning, and the systems around them.</p>
-            <span>28 research outputs / 2017-2026 <small class="publication-equal-legend" title="Asterisks indicate equal contribution">* equal contribution</small></span>
+            <span>28 papers · 2017–2026</span>
+            <span>* Equal contribution</span>
           </div>
           <div class="publication-list">
             <section class="publication-group" data-group="motion" aria-labelledby="publication-group-motion">
               <div class="publication-group-heading">
                 <div>
-                  <p class="publication-group-label">01 / Archive group</p>
                   <h3 id="publication-group-motion">Motion</h3>
                   <p>Reusable priors, whole-body behavior, and the motion they generate.</p>
                 </div>
@@ -192,81 +206,177 @@
               </div>
 
               <article class="publication-item reveal" id="publication-robogpc">
-                <img class="publication-thumb" src="assets/thumbs/robo-gpc.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/robogpc-hardware-poster.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Robo-GPC: Compliant Robotic Control with Generative Pretrained Controllers</h3><p class="publication-authors">Liang Pan, Yi Shi, Qingrui Zhao, Qingcheng ZENG, Yuxuan Mu, Ziyu Zhang, Yan Wu, Dun Yang, Hongming Chen, Hongxi Wang, Jiangpeng Hu, Wenjia Wang, Jingbo Wang, Yuntao Ma, Tingxiang Fan, Yifeng Jiang, <strong>Chen Tessler</strong>, Xue Bin Peng, Taku Komura</p><p class="publication-summary">Adapting a generative motor prior to real humanoid tasks with lightweight fine-tuning, while preserving compliant responses to contact and natural fall recovery.</p></div>
                 <p class="publication-meta">2026<br /><span>PREPRINT</span></p>
+                <div class="paper-preview" hidden>
+                  <video class="project-video" muted loop playsinline preload="none" poster="assets/robogpc-hardware-poster.jpg" aria-label="Robo-GPC handling disturbances and steering on hardware">
+                    <source src="assets/robogpc-hardware.mp4" type="video/mp4" />
+                  </video>
+                  <div>
+                    <h4>Can a robot follow a command and still yield to contact?</h4>
+                    <p>The motion prior learns falls and recoveries during pretraining. We freeze it and train small task adapters. On a Unitree G1, recovery and compliant responses to contact emerge without dedicated rewards for those behaviors.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal" id="publication-metatron">
-                <img class="publication-thumb" src="assets/thumbs/metatron.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/metatron-hardware-poster.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Metatron: A Promptable Whole-Body Execution Layer for Humanoids</h3><p class="publication-authors"><strong>Chen Tessler</strong><sup>*</sup>, Yifeng Jiang<sup>*</sup>, Alec Otto, Yi Shi, Umar Iqbal, Gal Chechi, Xue Bin Peng</p><p class="publication-summary">One frozen policy turns partial goals into coordinated movement on a real humanoid, while skills written in code and refined by coding agents enable new tasks without policy retraining.</p></div>
                 <p class="publication-meta">2026<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://arxiv.org/abs/2610.38027" target="_blank" rel="noreferrer">Paper</a><a href="https://research.nvidia.com/labs/par/projects/metatron/" target="_blank" rel="noreferrer">Project</a><a href="https://github.com/NVlabs/ProtoMotions" target="_blank" rel="noreferrer">Code</a></span></p>
+                <div class="paper-preview" hidden>
+                  <video class="project-video" muted loop playsinline preload="none" poster="assets/metatron-hardware-poster.jpg" aria-label="Metatron on Unitree G1 hardware">
+                    <source src="assets/metatron-hardware.mp4" type="video/mp4" />
+                  </video>
+                  <div>
+                    <h4>What does it take to add a skill to a trained humanoid?</h4>
+                    <p>A skill is a program that updates a few targets as the scene changes. One frozen controller translates those targets into whole-body movement. We used the same checkpoint to steer a G1, sit it on furniture and pick up objects by teleoperation.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal" id="publication-gpc">
-                <img class="publication-thumb" src="assets/thumbs/gpc.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
-                <div class="publication-copy"><h3>GPC: Large-Scale Generative Pretraining for Transferable Motor Control</h3><p class="publication-authors">Yi Shi, Yifeng Jiang, <strong>Chen Tessler</strong>, Xue Bin Peng</p><p class="publication-summary">Pretraining a generative controller so learned motor behavior can transfer across robots, tasks, and new goals.</p></div>
+                <img class="publication-thumb" src="assets/papers/GPC.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <div class="publication-copy"><h3>GPC: Large-Scale Generative Pretraining for Transferable Motor Control</h3><p class="publication-authors">Yi Shi, Yifeng Jiang, <strong>Chen Tessler</strong>, Xue Bin Peng</p><p class="publication-summary">Learning a reusable motion prior and adapting its distribution to new tasks through parameter-efficient fine-tuning.</p></div>
                 <p class="publication-meta">2026<br /><span>SIGGRAPH</span><span class="publication-links"><a href="https://arxiv.org/abs/2606.29148" target="_blank" rel="noreferrer">Paper</a><a href="https://yi-shi94.github.io/gpc-page/" target="_blank" rel="noreferrer">Project</a><a href="https://github.com/NVlabs/ProtoMotions" target="_blank" rel="noreferrer">Code</a></span></p>
+                <div class="paper-preview" hidden>
+                  <video class="project-video" muted loop playsinline preload="none" poster="assets/gpc-steering-poster.jpg" aria-label="GPC in a simulated arena">
+                    <source src="assets/gpc-steering.mp4" type="video/mp4" />
+                  </video>
+                  <div>
+                    <h4>How do you steer a motion prior toward a new task?</h4>
+                    <p>A transformer predicts a distribution over the next motion token. Conditional low-rank adaptation (CoLA) fine-tunes that distribution using the task input. Only the small adapters need training, leaving the pretrained controller available for other tasks.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal" id="publication-kimodo">
-                <img class="publication-thumb" src="assets/thumbs/kimodo.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <span class="publication-crop crop-kimodo"><img class="publication-thumb" src="assets/papers/Kimodo.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
                 <div class="publication-copy"><h3>Kimodo: Scaling Controllable Human Motion Generation</h3><p class="publication-authors">Davis Rempe, Mathis Petrovich, Ye Yuan, Haotian Zhang, Xue Bin Peng, Yifeng Jiang, Tingwu Wang, Umar Iqbal, David Minor, Michael de Ruyter, Jiefeng Li, <strong>Chen Tessler</strong>, Edy Lim, Eugene Jeong, Sam Wu, Ehsan Hassani, Michael Huang, Jin-Bey Yu, Chaeyeon Chung, Lina Song, Olivier Dionne, Jan Kautz, Simon Yuen, Sanja Fidler</p><p class="publication-summary">A scalable kinematic motion model that brings control, text, and constraints together into one expressive movement space.</p></div>
                 <p class="publication-meta">2026<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://arxiv.org/abs/2603.15546" target="_blank" rel="noreferrer">Paper</a><a href="https://research.nvidia.com/labs/sil/projects/kimodo/" target="_blank" rel="noreferrer">Project</a><a href="https://github.com/nv-tlabs/kimodo" target="_blank" rel="noreferrer">Code</a></span></p>
+                <div class="paper-preview" hidden>
+                  <video class="project-video" muted loop playsinline preload="none" poster="assets/kimodo-poster.jpg" aria-label="Kinematic motion generation with Kimodo">
+                    <source src="assets/kimodo.mp4" type="video/mp4" />
+                  </video>
+                  <div>
+                    <h4>How precisely can you direct a generated motion?</h4>
+                    <p>A text prompt can specify the action while a path or a handful of joint targets specify where it happens. Trained on 700 hours of motion capture, Kimodo predicts the root trajectory and body motion in two stages. Its output is kinematic, useful as synthetic motion data.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/hil.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/HIL.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>HIL: Hybrid Imitation Learning for Dynamic Athletic Control</h3><p class="publication-authors">Jiashun Wang, Yifeng Jiang, Haotian Zhang, <strong>Chen Tessler</strong>, Davis Rempe, Jessica Hodgins, Xue Bin Peng</p><p class="publication-summary">Combining motion tracking and adversarial imitation to compose athletic skills that stay adaptable in new environments.</p></div>
                 <p class="publication-meta">2026<br /><span>ACM TOG</span><span class="publication-links"><a href="https://jiashunwang.github.io/HIL/static/mat/Hybrid_Imitation_Learning_TOG.pdf" target="_blank" rel="noreferrer">Paper</a><a href="https://xbpeng.github.io/projects/HIL/index.html" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>How can an athlete clear an obstacle that differs from the demonstration?</h4>
+                    <p>Tracking a demonstration gives a strong signal for difficult movements. Adversarial imitation allows variation around those examples. Combining the two lets a simulated athlete link skills and adjust the movement to the obstacle.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/task-tokens.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/task-tokens.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Task Tokens: A Flexible Approach to Adapting Behavior Foundation Models</h3><p class="publication-authors">Ron Vainshtein, Zohar Rimon, Shie Mannor, <strong>Chen Tessler</strong></p><p class="publication-summary">Learning a compact task-specific signal that adapts a behavior foundation model without erasing its broader motion vocabulary.</p></div>
                 <p class="publication-meta">2026<br /><span>ICLR</span><span class="publication-links"><a href="https://openreview.net/forum?id=6T3wJQhvc3" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>How much of a behavior model needs to change for a new task?</h4>
+                    <p>A learned task token tells a shared behavior model which behavior to express. The task-specific information lives in a small representation, so adapting to a goal can preserve the broader set of skills acquired during pretraining.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal" id="publication-maskedmanipulator">
-                <img class="publication-thumb" src="assets/thumbs/maskedmanipulator.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/MaskedManipulator.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>MaskedManipulator: Versatile Whole-Body Manipulation</h3><p class="publication-authors"><strong>Chen Tessler</strong>, Yifeng Jiang, Erwin Coumans, Zhengyi Luo, Gal Chechik, Xue Bin Peng</p><p class="publication-summary">A masked motion-prior approach for extending spatio-temporal goals into whole-body manipulation.</p></div>
                 <p class="publication-meta">2025<br /><span>SIGGRAPH ASIA</span><span class="publication-links"><a href="https://arxiv.org/abs/2505.19086" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <video class="project-video" muted loop playsinline preload="none" poster="assets/maskedmanipulator-poster.jpg" aria-label="Moving a cup to a target">
+                    <source src="assets/maskedmanipulator.mp4" type="video/mp4" />
+                  </video>
+                  <div>
+                    <h4>Can you specify where a cup should go and leave the grasp to the controller?</h4>
+                    <p>We distill a motion tracker into a generative policy that accepts partial targets for the body or the object. The same controller can follow a detailed demonstration or coordinate its own whole-body movement around a sparse object goal.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/pdc.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/PDC.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Emergent Active Perception and Dexterity of Simulated Humanoids from Visual Reinforcement Learning</h3><p class="publication-authors">Zhengyi Luo<sup>*</sup>, <strong>Chen Tessler</strong><sup>*</sup>, Toru Lin, Ye Yuan, Tairan He, Wenli Xiao, Yunrong Guo, Gal Chechik, Kris Kitani, Linxi Fan, Yuke Zhu</p><p class="publication-summary">Learning whole-body humanoid control from visual cues so search, gaze, and dexterous interaction emerge together.</p></div>
                 <p class="publication-meta">2025<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://arxiv.org/abs/2505.12278" target="_blank" rel="noreferrer">Paper</a><a href="https://pdc-humanoid.github.io/" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>What happens when a humanoid has to look for what it needs?</h4>
+                    <p>The controller gets its task cues from a first-person view, without privileged 3D object coordinates. In simulated household tasks, it learns to search for objects and coordinate gaze, reach and grasp as part of the same behavior.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal" id="publication-maskedmimic">
-                <img class="publication-thumb" src="assets/thumbs/maskedmimic.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/MaskedMimic.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>MaskedMimic: Unified Physics-Based Character Control Through Masked Motion Inpainting</h3><p class="publication-authors"><strong>Chen Tessler</strong>, Yunrong Guo, Ofir Nabati, Gal Chechik, Jason Peng</p><p class="publication-summary">Masked motion inpainting turns partial motion evidence into a reusable prior for physics-based character control.</p></div>
                 <p class="publication-meta">2024<br /><span>SIGGRAPH ASIA</span><span class="publication-links"><a href="https://arxiv.org/abs/2409.14393" target="_blank" rel="noreferrer">Paper</a><a href="https://research.nvidia.com/labs/par/project/maskedmimic.html" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <video class="project-video" muted loop playsinline preload="none" poster="assets/maskedmimic-poster.jpg" aria-label="MaskedMimic following sparse goals">
+                    <source src="assets/maskedmimic.mp4" type="video/mp4" />
+                  </video>
+                  <div>
+                    <h4>How few targets can guide an entire body?</h4>
+                    <p>During training we hide parts of the reference motion. The controller learns to fill in the missing movement while obeying physics. Changing the visible targets at test time turns one policy into a path follower, motion tracker or reaching controller.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/plamo.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/PlaMo.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>PlaMo: Plan and Move in Rich 3D Physical Environments</h3><p class="publication-authors">Assaf Hallak, Gal Dalal, <strong>Chen Tessler</strong>, Kelly Guo, Shie Mannor, Gal Chechik, Yunrong Guo</p><p class="publication-summary">Pairing scene-aware path planning with a robust physics-based controller for rich, changing environments.</p></div>
                 <p class="publication-meta">2024<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://arxiv.org/abs/2406.18237" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>How do you route a body through a scene that can change?</h4>
+                    <p>The planner accounts for clearance, speed and the requested type of locomotion. A physics-based controller follows the resulting path. This division lets the character negotiate complex terrain and respond when the environment changes.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/olympics.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <span class="publication-crop crop-olympics"><img class="publication-thumb" src="assets/papers/Olympics.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
                 <div class="publication-copy"><h3>HumanoidOlympics: Sports Environments for Physically Simulated Humanoids</h3><p class="publication-authors">Zhengyi Luo, Jiashun Wang, Kangni Liu, Haotian Zhang, <strong>Chen Tessler</strong>, Jingbo Wang, Ye Yuan, Jinkun Cao, Zihui Lin, Fengyi Wang, Jessica K. Hodgins, Kris M. Kitani</p><p class="publication-summary">A broad sports benchmark for developing human-like and performant humanoid behaviors across simulation and robotics.</p></div>
                 <p class="publication-meta">2024<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://openreview.net/forum?id=pblB72EmrM" target="_blank" rel="noreferrer">Paper</a><a href="https://humanoidolympics.github.io/" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>What would a whole-body control benchmark measure beyond walking?</h4>
+                    <p>A hurdler needs timing, a golfer needs precision and a soccer player needs coordination with others. The sports environments put these demands into a common physics simulation where task performance and the quality of movement can both be studied.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/calm.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <span class="publication-crop crop-calm"><img class="publication-thumb" src="assets/papers/CALM.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" /></span>
                 <div class="publication-copy"><h3>CALM: Conditional Adversarial Latent Models for Directable Virtual Characters</h3><p class="publication-authors"><strong>Chen Tessler</strong>, Yoni Kasten, Yunrong Guo, Shie Mannor, Gal Chechik, Xue Bin Peng</p><p class="publication-summary">A latent motion model that makes generated character behavior directable without giving up its natural variation.</p></div>
                 <p class="publication-meta">2023<br /><span>SIGGRAPH</span><span class="publication-links"><a href="https://arxiv.org/abs/2305.02195" target="_blank" rel="noreferrer">Paper</a><a href="https://research.nvidia.com/labs/par/calm/" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>How do you control the style of motion without replaying a clip?</h4>
+                    <p>The model encodes demonstrations into a latent space and trains a physics-based policy to express the encoded behavior. Selecting a different point in that space changes how the character moves while leaving room to react to its surroundings.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/action-robust.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/robust.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Action Robust Reinforcement Learning and Applications in Continuous Control</h3><p class="publication-authors"><strong>Chen Tessler</strong><sup>*</sup>, Yonathan Efroni<sup>*</sup>, Shie Mannor</p><p class="publication-summary">Designing policies that are robust when the action that reaches the world is not exactly the action that was intended.</p></div>
                 <p class="publication-meta">2019<br /><span>ICML</span><span class="publication-links"><a href="https://arxiv.org/abs/1901.09184" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>What if the system executes a different action from the one you chose?</h4>
+                    <p>We study two kinds of action error: an adversary can occasionally replace the chosen action or perturb it continuously. Training against those errors produces policies that tolerate changes in the dynamics of continuous-control tasks.</p>
+                  </div>
+                </div>
               </article>
 
             </section>
@@ -274,7 +384,6 @@
             <section class="publication-group" data-group="learning" aria-labelledby="publication-group-learning">
               <div class="publication-group-heading">
                 <div>
-                  <p class="publication-group-label">02 / Archive group</p>
                   <h3 id="publication-group-learning">Learning</h3>
                   <p>Algorithms, representations, and transferable behavior.</p>
                 </div>
@@ -282,76 +391,141 @@
               </div>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/gbrl.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/gradient.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Gradient Boosting Reinforcement Learning</h3><p class="publication-authors">Benjamin Fuhrer, <strong>Chen Tessler</strong>, Gal Dalal</p><p class="publication-summary">Bringing the structure, efficiency, and interpretability of gradient-boosted trees into online reinforcement learning.</p></div>
                 <p class="publication-meta">2025<br /><span>ICML</span><span class="publication-links"><a href="https://proceedings.mlr.press/v267/fuhrer25a.html" target="_blank" rel="noreferrer">Paper</a><a href="https://research.nvidia.com/labs/par/publication/gbrl.html" target="_blank" rel="noreferrer">Project</a><a href="https://github.com/NVlabs/gbrl" target="_blank" rel="noreferrer">Code</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can boosted trees learn while the training data keeps changing?</h4>
+                    <p>GBRL alternates between interacting with the environment and building trees. The trees outperform neural networks on tasks with structured and categorical observations while remaining competitive on standard continuous-control benchmarks.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
                 <img class="publication-thumb" src="assets/thumbs/counter-strike.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Learning to Move Like Professional Counter-Strike Players</h3><p class="publication-authors">David Durst, Feng Xie, Vishnu Sarukkai, Brennan Shacklett, Iuri Frosio, <strong>Chen Tessler</strong>, Joohwan Kim, Carly Taylor, Gilbert Bernstein, Sanjiban Choudhury, Pat Hanrahan, Kayvon Fatahalian</p><p class="publication-summary">Learning the rhythm and spatial decisions of expert players as a controllable model of movement in a live environment.</p></div>
                 <p class="publication-meta">2024<br /><span>SCA</span><span class="publication-links"><a href="https://arxiv.org/abs/2408.13934" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can a model learn team movement fast enough to run inside a game?</h4>
+                    <p>A transformer trained on 123 hours of professional play predicts movement for all players in a Retakes round. Inference takes less than half a millisecond per step on one CPU core, and human evaluators rated the movement more human-like than scripted alternatives.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/stable.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
-                <div class="publication-copy"><h3>Never Worse, Mostly Better: Stable Policy Improvement in Deep Reinforcement Learning</h3><p class="publication-authors">Pranav Khanna<sup>*</sup>, Guy Tennenholtz<sup>*</sup>, Nadav Merlis<sup>*</sup>, Shie Mannor<sup>*</sup>, <strong>Chen Tessler</strong><sup>*</sup></p><p class="publication-summary">Policy improvement with a stability guarantee: make progress without losing the behavior that already works.</p></div>
+                <img class="publication-thumb" src="assets/papers/stable.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <div class="publication-copy"><h3>Never Worse, Mostly Better: Stable Policy Improvement in Deep Reinforcement Learning</h3><p class="publication-authors">Pranav Khanna<sup>*</sup>, Guy Tennenholtz<sup>*</sup>, Nadav Merlis<sup>*</sup>, Shie Mannor<sup>*</sup>, <strong>Chen Tessler</strong><sup>*</sup></p><p class="publication-summary">Using confidence bounds to reduce sudden performance drops during policy training.</p></div>
                 <p class="publication-meta">2023<br /><span>AAMAS</span><span class="publication-links"><a href="https://arxiv.org/abs/1910.01062" target="_blank" rel="noreferrer">Paper</a><a href="https://research.nvidia.com/publication/2023-01_never-worse-mostly-better-stable-policy-improvement-deep-reinforcement-learning" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>How can we tell whether a policy update is worth keeping?</h4>
+                    <p>A noisy evaluation can make a bad update look promising. EVEREST uses confidence bounds on a reference policy to make conservative updates. We found more stable training and better performance across continuous control and Atari benchmarks.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/ensemble.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/ensemble.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Ensemble Bootstrapping for Q-Learning</h3><p class="publication-authors">Oren Peer, <strong>Chen Tessler</strong>, Nadav Merlis, Ron Meir</p><p class="publication-summary">Reducing Q-learning bias with an ensemble update that sits between over- and under-estimation.</p></div>
                 <p class="publication-meta">2021<br /><span>ICML</span><span class="publication-links"><a href="https://proceedings.mlr.press/v139/peer21a.html" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Why can correcting an optimistic value estimate go too far?</h4>
+                    <p>Taking the maximum over noisy estimates makes Q-learning optimistic. Double Q-learning can swing too far the other way. An ensemble separates action selection from evaluation across multiple estimators, reducing estimation error and improving results on Atari games.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/irl.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/context.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Inverse Reinforcement Learning in Contextual MDPs</h3><p class="publication-authors">Stav Belogolovsky, Philip Korsunsky, Shie Mannor, <strong>Chen Tessler</strong>, Tom Zahavy</p><p class="publication-summary">Recovering the goals behind behavior when the environment itself changes with context.</p></div>
                 <p class="publication-meta">2021<br /><span>MACHINE LEARNING</span><span class="publication-links"><a href="https://link.springer.com/article/10.1007/s10994-021-05984-x" target="_blank" rel="noreferrer">Paper</a><a href="https://crml.eelabs.technion.ac.il/projects/inverse-reinforcement-learning-in-contextual-mdps/" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can demonstrations reveal what people value when their circumstances differ?</h4>
+                    <p>We model how context changes the reward behind a decision. Learning this shared relationship across demonstrations lets an agent infer what to optimize in a new context, even when the best action changes.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
                 <img class="publication-thumb" src="assets/thumbs/reward-tweaking.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Reward Tweaking: Maximizing the Total Reward While Planning for Short Horizons</h3><p class="publication-authors"><strong>Chen Tessler</strong>, Shie Mannor</p><p class="publication-summary">Shaping a surrogate reward so short-horizon planning still optimizes the total reward that matters.</p></div>
                 <p class="publication-meta">2020<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://arxiv.org/abs/2002.03327" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can a short-sighted planner make a good long-term choice?</h4>
+                    <p>A surrogate reward can make the consequences of a distant outcome matter sooner. We show when such a reward can recover the original optimum and demonstrate improved long-horizon returns with short planning horizons in continuous control.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/dpo.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
-                <div class="publication-copy"><h3>Distributional Policy Optimization: An Alternative Approach for Continuous Control</h3><p class="publication-authors"><strong>Chen Tessler</strong><sup>*</sup>, Guy Tennenholtz<sup>*</sup>, Shie Mannor</p><p class="publication-summary">Optimizing the distribution of outcomes directly to give continuous-control policies a richer view of what can happen next.</p></div>
+                <img class="publication-thumb" src="assets/papers/policy.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <div class="publication-copy"><h3>Distributional Policy Optimization: An Alternative Approach for Continuous Control</h3><p class="publication-authors"><strong>Chen Tessler</strong><sup>*</sup>, Guy Tennenholtz<sup>*</sup>, Shie Mannor</p><p class="publication-summary">Learning flexible distributions over continuous actions without requiring an explicit probability density.</p></div>
                 <p class="publication-meta">2019<br /><span>NEURIPS</span><span class="publication-links"><a href="https://papers.neurips.cc/paper_files/paper/2019/hash/72da7fd6d1302c0a159f6436d01e9eb0-Abstract.html" target="_blank" rel="noreferrer">Paper</a><a href="https://rlrl.net.technion.ac.il/2019/10/28/distributional-policy-optimization/" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>What if the best actions lie in two separate parts of the action space?</h4>
+                    <p>A simple parametric policy can have trouble moving probability between distant alternatives. The Generative Actor Critic learns to sample actions without needing an explicit density, allowing richer distributions in continuous control.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
                 <img class="publication-thumb" src="assets/thumbs/rcpo.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Reward Constrained Policy Optimization</h3><p class="publication-authors"><strong>Chen Tessler</strong>, Daniel J. Mankowitz, Shie Mannor</p><p class="publication-summary">A policy-optimization method for maximizing reward while respecting safety and resource constraints.</p></div>
                 <p class="publication-meta">2019<br /><span>ICLR</span><span class="publication-links"><a href="https://arxiv.org/abs/1805.11074" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>How can a policy maximize reward while staying within a budget?</h4>
+                    <p>The controller learns a policy and adjusts the weight of a constraint on a separate timescale. This allows a task such as locomotion to trade speed against energy use without hand-tuning a fixed penalty for every budget.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/language.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/language.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Language is Power: Representing States Using Natural Language in Reinforcement Learning</h3><p class="publication-authors">Erez Schwartz, Guy Tennenholtz, <strong>Chen Tessler</strong>, Shie Mannor</p><p class="publication-summary">Representing state semantically in language to give reinforcement-learning agents a more robust handle on complex situations.</p></div>
                 <p class="publication-meta">2019<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://arxiv.org/abs/1910.02789" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>What changes when an agent reads a description instead of seeing pixels?</h4>
+                    <p>Text can describe objects and relationships directly while omitting irrelevant visual detail. In ViZDoom, agents using language representations learned faster and were more robust than agents trained from visual input.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
                 <img class="publication-thumb" src="assets/thumbs/action-assembly.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Action Assembly: Sparse Imitation Learning for Text Based Games with Combinatorial Action Spaces</h3><p class="publication-authors"><strong>Chen Tessler</strong>, Tom Zahavy, Deborah Cohen, Daniel J. Mankowitz, Shie Mannor</p><p class="publication-summary">Combining compressed sensing and imitation learning to make enormous discrete action spaces tractable.</p></div>
                 <p class="publication-meta">2019<br /><span>RLDM</span><span class="publication-links"><a href="https://arxiv.org/abs/1905.09700" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can an agent choose among ten million possible text commands?</h4>
+                    <p>Sparse imitation learning assembles commands from components using compressed sensing. The agent completed Zork I from both clean and noisy demonstrations despite the enormous number of possible actions.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/minecraft.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/Minecraft.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>A Deep Hierarchical Approach to Lifelong Learning in Minecraft</h3><p class="publication-authors"><strong>Chen Tessler</strong><sup>*</sup>, Shahar Givony<sup>*</sup>, Tom Zahavy<sup>*</sup>, Daniel J. Mankowitz<sup>*</sup>, Shie Mannor</p><p class="publication-summary">Reusable skills enable learning long-horizon tasks in an open-ended world, where the next task is rarely known in advance.</p></div>
                 <p class="publication-meta">2017<br /><span>AAAI</span><span class="publication-links"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/10744" target="_blank" rel="noreferrer">Paper</a><a href="https://chentessler.wixsite.com/hdrlnminecraft" target="_blank" rel="noreferrer">Project</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can skills learned on earlier tasks help solve much longer ones?</h4>
+                    <p>A high-level policy can choose a previously learned skill as a single decision. In Minecraft, composing reusable skills lets an agent learn tasks that require long sequences of primitive actions.</p>
+                  </div>
+                </div>
               </article>
             </section>
 
             <section class="publication-group" data-group="applied" aria-labelledby="publication-group-applied">
               <div class="publication-group-heading">
                 <div>
-                  <p class="publication-group-label">03 / Archive group</p>
                   <h3 id="publication-group-applied">Applied</h3>
                   <p>When learned ideas meet hardware, infrastructure, and design.</p>
                 </div>
@@ -359,27 +533,51 @@
               </div>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/peptide.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/peptide.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Improving Inverse Folding for Peptide Design with Diversity-Regularized Direct Preference Optimization</h3><p class="publication-authors">Ryan Park, Darren J. Hsu, C. Brian Roland, Maria Korsunova, <strong>Chen Tessler</strong>, Shie Mannor, Olivia Viessmann, Bruno Trentini</p><p class="publication-summary">Using preference optimization to make inverse-folding models produce more diverse peptide sequences without sacrificing structure.</p></div>
                 <p class="publication-meta">2024<br /><span>ARXIV PREPRINT</span><span class="publication-links"><a href="https://arxiv.org/abs/2410.19471" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Does greater sequence diversity have to come at the expense of structural similarity?</h4>
+                    <p>On the reported computational benchmarks, the model produced up to 20% more sequence diversity than the comparison method without a drop in the structural similarity score. The study evaluates those two measures separately.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
                 <img class="publication-thumb" src="assets/thumbs/nic.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Implementing Reinforcement Learning Datacenter Congestion Control in NVIDIA NICs</h3><p class="publication-authors">Benjamin Fuhrer, Yuval Shpigelman, <strong>Chen Tessler</strong>, Shie Mannor, Gal Chechik, Eitan Zahavy, Gal Dalal</p><p class="publication-summary">Deploying learned congestion control in real time on NVIDIA NIC hardware inside a production datacenter.</p></div>
                 <p class="publication-meta">2023<br /><span>CCGRID</span><span class="publication-links"><a href="https://arxiv.org/abs/2207.02295" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can a learned controller run inside a network card in real time?</h4>
+                    <p>Distilling the neural policy into decision trees cut inference time by a factor of 500. That met the microsecond timing budget on NVIDIA NICs, where we measured bandwidth, latency and packet loss in a live datacenter cluster.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
                 <img class="publication-thumb" src="assets/thumbs/datacenter.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Reinforcement Learning for Datacenter Congestion Control</h3><p class="publication-authors"><strong>Chen Tessler</strong>, Yuval Shpigelman, Gal Dalal, Amit Mendelbaum, Doron Kazakov, Benjamin Fuhrer, Gal Chechik, Shie Mannor</p><p class="publication-summary">Applying reinforcement learning to keep datacenter traffic moving under changing demand and tight latency budgets.</p></div>
                 <p class="publication-meta">2022<br /><span>IAAI</span><span class="publication-links"><a href="https://arxiv.org/abs/2102.09337" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>Can a congestion controller generalize to traffic it never saw during training?</h4>
+                    <p>The controller learns from partial observations while balancing bandwidth, latency and packet loss. In network simulation, it improved multiple metrics together on unseen configurations. The next challenge was fitting it onto the network card.</p>
+                  </div>
+                </div>
               </article>
 
               <article class="publication-item reveal">
-                <img class="publication-thumb" src="assets/thumbs/grading.svg" alt="" width="480" height="300" loading="lazy" decoding="async" />
+                <img class="publication-thumb" src="assets/papers/Grading.jpg" alt="" width="480" height="300" loading="lazy" decoding="async" />
                 <div class="publication-copy"><h3>Towards Autonomous Grading In The Real World</h3><p class="publication-authors">Yakov Miron, Chana Ross, Yuval Goldfracht, <strong>Chen Tessler</strong>, Dotan Di Castro</p><p class="publication-summary">Bridging simulation and a scaled physical prototype to teach a dozer how to flatten uneven terrain.</p></div>
                 <p class="publication-meta">2022<br /><span>IROS</span><span class="publication-links"><a href="https://arxiv.org/abs/2206.06091" target="_blank" rel="noreferrer">Paper</a></span></p>
+                <div class="paper-preview" hidden>
+                  <div>
+                    <h4>How can a dozer learn to flatten terrain when every pass changes the ground?</h4>
+                    <p>We studied grading in simulation and on a scaled physical prototype. The controller must decide where to move material next from the terrain left by earlier passes, connecting local decisions to the final shape of the surface.</p>
+                  </div>
+                </div>
               </article>
             </section>
           </div>
@@ -388,7 +586,7 @@
 
       <footer class="site-footer section-pad">
         <p><span class="footer-mark">CT</span> Chen Tessler</p>
-        <p class="footer-note">Motion priors / short horizons</p>
+        <a class="footer-note" href="#top">Back to top <svg class="link-arrow" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5"/></svg></a>
         <p>© <span id="year">2026</span></p>
       </footer>
     </div>

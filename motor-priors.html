@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What a robot keeps from pretraining | Chen Tessler</title>
+    <meta name="description" content="A steering command tells a robot where to go. It says nothing about how to respond when someone pulls it off course. Can a controller learn that response once and keep it as it learns new tasks?" />
+    <link rel="icon" href="assets/avatar.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Space+Grotesk:wght@600&amp;family=Syne:wght@600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body class="story-page story-cyan">
+    <main>
+      <nav class="story-nav" aria-label="Research story navigation">
+        <a href="index.html">Chen Tessler</a>
+        <a class="story-back" href="index.html#work-gpc">Back to Selected work</a>
+      </nav>
+      <header class="story-intro">
+        <p class="eyebrow">Research story</p>
+        <h1>What a robot keeps from pretraining</h1>
+        <p>A steering command tells a robot where to go. It says nothing about how to respond when someone pulls it off course. Can a controller learn that response once and keep it as it learns new tasks?</p>
+      </header>
+      <section class="story-chapter">
+        <div>
+          <p class="eyebrow">2026 / GPC</p>
+          <h2>How do we steer a motion prior?</h2>
+          <p>From the same stance, a person could step left, run forward or turn around. We learn a vocabulary of motion tokens and a controller that turns them into physical actions. A transformer predicts a distribution over which token comes next.</p>
+          <p>A target to the left should make a left step more likely. With conditional low-rank adaptation (CoLA), we train small adapters to shift that distribution based on the task input. The pretrained weights stay frozen. We can optimize for a new goal without relearning how to move.</p>
+          <div class="story-resources">
+            <a href="https://arxiv.org/abs/2606.29148" target="_blank" rel="noreferrer">Paper</a>
+            <a href="https://yi-shi94.github.io/gpc-page/" target="_blank" rel="noreferrer">Project</a>
+          </div>
+        </div>
+        <figure>
+          <video class="project-video" muted loop playsinline preload="none" poster="assets/gpc-steering-poster.jpg" aria-label="GPC demonstration">
+            <source src="assets/gpc-steering.mp4" type="video/mp4" />
+          </video>
+          <figcaption>A simulated character changes direction to pursue a moving target in an enclosed arena.</figcaption>
+        </figure>
+      </section>
+      <section class="story-chapter">
+        <div>
+          <p class="eyebrow">2026 / Robo-GPC</p>
+          <h2>What survives the move to hardware?</h2>
+          <p>We wanted a humanoid to follow a command and still have options when contact makes the commanded motion impractical. We included falls and recoveries in pretraining, then froze the prior and trained small adapters for individual tasks.</p>
+          <p>On the Unitree G1, the robot can yield to contact and recover from a fall without rewards specifically for yielding or getting up. The distinction matters. The robot learned those movements before it learned the task.</p>
+        </div>
+        <figure>
+          <video class="project-video" muted loop playsinline preload="none" poster="assets/robogpc-hardware-poster.jpg" aria-label="Robo-GPC demonstration">
+            <source src="assets/robogpc-hardware.mp4" type="video/mp4" />
+          </video>
+          <figcaption>Tracking under disturbances, followed by joystick steering and stylized steering on a real humanoid.</figcaption>
+        </figure>
+      </section>
+      <footer class="story-nav"><a class="story-back" href="index.html#work-gpc">Back to Selected work</a></footer>
+    </main>
+  </body>
+</html>

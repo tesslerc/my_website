@@ -23,8 +23,8 @@ Then visit <http://localhost:4173>.
   work features. The MaskedMimic research thread features Metatron hardware
   footage; GPC features Robo-GPC hardware footage, and Kimodo retains its own
   motion video. Video labels distinguish each extension from its anchor work.
-- ProtoMotions is called out in the hero as the open-source community-facing
-  thread.
+- The ProtoMotions feature links to GitHub and the documentation. The
+  navigation marks the current section with `aria-current="location"`.
 - The hero carries the complete working thesis: motion priors for System 1
   control, with a learned reflex layer for the next few seconds for robots.
 - The bottom archive contains 28 non-patent research outputs with authors,
@@ -38,7 +38,28 @@ Then visit <http://localhost:4173>.
   public project page, and ProtoMotions code; Robo-GPC remains link-free.
 - A real WASM demo can be added later without replacing the video-led project
   stories; the page uses lightweight reveal motion.
-- Reduced-motion preferences disable reveal transitions.
+- Reduced-motion preferences disable reveal transitions and video autoplay.
+
+## Stories and previews
+
+The expanded research paths link to `motion-inpainting.html` and
+`motor-priors.html`. The pages use the same relative assets, CSS and script
+as the homepage, so they also work when opened from disk.
+
+Each publication has a hidden `.paper-preview` with a question, takeaway and
+optional video. The script uses the thumbnail as the larger illustration when
+no video is supplied. It generates a BibTeX entry from the displayed title,
+authors, year, venue and first paper link. Keep Paper first in a link row.
+The entries are compact citations, not publisher-supplied BibTeX.
+
+Local clips and matching posters:
+
+- `protomotions.mp4`: one continuous excerpt from the GPC motion prior video
+  in [Meet Anatomical SOMA](https://x.com/ChenTessler/status/2123117326572908837)
+  (media ID 2123111790062317568). Seconds 0.9–10.5, 580×580 center crop,
+  encoded at 360×360 and 30 fps. Poster at 7.35 seconds into the excerpt.
+- `maskedmanipulator.mp4`: the [cup goal example](https://research.nvidia.com/labs/par/projects/maskedmanipulator/assets/sparse_tracking/object_position/cup.mp4).
+- `gpc-steering.mp4`: seconds 31–45 from `assets/gpc.mp4`.
 
 ## Metatron featured video
 
@@ -95,4 +116,4 @@ with `2026 / PREPRINT` and no paper or project link.
   before each website push. It is the offline/mobile-safe value shown until the live
   GitHub request completes. Update the matching expectation in
   `test/hero-layout.test.js` at the same time. The current snapshot was checked on
-  2026-11-01 and is `2.5k` stars (2,459 at the time of checking).
+  2026-12-13 and is `2.5k` stars (2,529 at the time of checking).
